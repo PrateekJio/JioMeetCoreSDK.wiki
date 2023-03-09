@@ -1,7 +1,7 @@
 # Core SDK Documentation
 ## SDK Implementation 
-  Adding Dependencies - Dependencies for the Jiomeet Android SDK. Adding the JioMeet SDK - To add the SDK to your project's dependencies. 
-Adding Permissions - Since a video calling app needs camera/record-audio permissions you'll need this for the apps to work.
+Adding Dependencies - Dependencies for the Jiomeet Android SDK. 
+
 ```
 dependency
 {
@@ -20,6 +20,8 @@ dependency
 
 
 ## Permissions
+Adding Permissions - Since a video calling app needs camera/record-audio permissions you'll need this for the apps to work.
+
  Downloading,Camera, Recording Audio and Internet permissions are required. Add them to your manifest.
  ```
     <uses-permission android:name="android.permission.CAMERA" />
@@ -39,10 +41,12 @@ Please use https://github.com/JioMeet/JioMeet-SDK-AndroidNativeSDK.git to add aa
 
 ## Join Meeting
 First create JMJoinMeetingData type object. Following are the properties of this object.
-Property Name	Type	Description
-meetingId	String	Meeting ID of the meeting user is going to join.
-meetingPin	String	Meeting PIN of the meeting user is going to join.
-displayName	String	Display Name with which user is going to join the meeting.
+
+|Property Name | Type |	Description |
+| ------- | --- | --- |
+| meetingId  |	String |	Meeting ID of the meeting user is going to join.|
+| meetingPin |	String |	Meeting PIN of the meeting user is going to join.|
+| displayName |	String |	Display Name with which user is going to join the meeting.|
 ```
  joinMeetingData = JMJoinMeetingData(
     meetingId: "8591303436",
@@ -197,6 +201,8 @@ Declaration
  fun leaveMeeting(deviceId: String?)
 ```
 
-
+| Argument Name | Type  | Description|
+| ------- | --- | --- |
+| data | JMJoinMeetingData | Meeting Data which include meeting id, pin and user display name. |
 
 
