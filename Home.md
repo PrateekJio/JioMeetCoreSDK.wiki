@@ -1,23 +1,5 @@
 # Core SDK Documentation
 ## SDK Implementation 
-Adding Dependencies - Dependencies for the Jiomeet Android SDK. 
-
-```
-dependency
-{
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.lifecycle.runtime)
-    implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.ktx)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.savedstate)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.security.crypto)
-    val composeBom = platform(libs.androidx.compose.bom)
-    implementation(composeBom)
-} 
-```
-
 
 ## Permissions
 Adding Permissions - Since a video calling app needs camera/record-audio permissions you'll need this for the apps to work.
@@ -32,14 +14,28 @@ Adding Permissions - Since a video calling app needs camera/record-audio permiss
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-# Downlaod important file 
-## downloading .so files from server 
-
-
 # Adding aar file 
 Please use https://github.com/JioMeet/JioMeet-SDK-AndroidNativeSDK.git to add aar file of jioMeet SDK on libs folder of your project.
 
+
+# Initialisation 
+we will be initialise the JMClient with the help of Android View Model  
+ 
+## example 
+
+```
+class JMClientViewModel @Inject constructor(private val jmClient: JMClient()):ViewModel{
+
+fun initJMClient(){
+viewModelScope.launch {
+  jmClient.init()
+ }
+}
+
+```
+
 ## Join Meeting
+
 First create JMJoinMeetingData type object. Following are the properties of this object.
 
 |Property Name | Type |	Description |
@@ -47,21 +43,28 @@ First create JMJoinMeetingData type object. Following are the properties of this
 | meetingId  |	String |	Meeting ID of the meeting user is going to join.|
 | meetingPin |	String |	Meeting PIN of the meeting user is going to join.|
 | displayName |	String |	Display Name with which user is going to join the meeting.|
+
 ```
  joinMeetingData = JMJoinMeetingData(
     meetingId: "8591303436",
     meetingPin: "KkMK1",
-    displayName: "John wick"
-)
+    displayName: "John wick")
+
+_viewModelScope.launch(){_
+_jmClient.joinMeeting(joinMeetingData)_
+_}_
+
+
 ```
 
 #  Create Meeting Configuration
 Create a JMJoinMeetingConfig type object. Following are the properties of this object.
 
-Property Name	Type	Description
-userRole JMUserRole	Role of the user in the meeting. Possible values are .host, .speaker, .audience. If you are assigning .host value, please pass the token in its argument.
-isInitialAudioOn	Bool	Initial Audio State of the user when user joins the meeting. If meeting is hard muted by a host, initial audio state will be muted and this setting will not take place.
-isInitialVideoOn	Bool	Initial Video State of the user when user joins the meeting.
+|Property Name|	Type|	Description|
+| ------- | --- | --- |
+|userRole |JMUserRole |	Role of the user in the meeting. Possible values are .host, .speaker, .audience. If you are assigning .host value, please pass the token in its argument.|
+|isInitialAudioOn | Boolean | Initial Audio State of the user when user joins the meeting. If meeting is hard muted by a host, initial audio state will be muted and this setting will not take place. |
+|isInitialVideoOn |	Boolean  |	Initial Video State of the user when user joins the meeting.|
 ```
  joinMeetingConfig = JMJoinMeetingConfig(
     userRole: .host(hostToken: "MD5hQxGAwjW2"),
@@ -94,7 +97,7 @@ JMClient.instance.joinMeeting(
 
 ## Declaration
 ```
-fun muteLocalAudio(isMute: Boolean)
+  fun muteAudio(isMute: Boolean)
 ```
 ## Important  Please not if you are a normal user and host has done hard audio mute, you will not be able to unmute yourself. Please check wether room is hard muted or not before unmuting yourself.
 
@@ -112,7 +115,9 @@ JMClient.instance.muteAudio(isMute: true)
 
 Declaration
 
-fun muteLocalVideo(isMute: Boolean)
+```
+fun muteVideo(isMute: Boolean)
+```
 Parameters
 
 Parameter Name	Type	Description
@@ -121,6 +126,20 @@ Example
 ```
 JMClient.instance.muteVideo(isMute: false)
 ```
+# SelfMute 
+## self mute for local user in meeting 
+
+### Declaration
+```
+fun muteSelfView(muteSelf: Boolean) 
+```
+
+## Example 
+```
+JMClient.instance.muteSelfView(muteSelf:true)
+```
+
+
 # Raise Hand
 ##  Raise Local user hand in meeting.
 
