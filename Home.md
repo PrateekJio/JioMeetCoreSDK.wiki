@@ -28,9 +28,7 @@ class JMClientViewModel @Inject constructor(private val jmClient: JMClient()):Vi
 
 fun initJMClient(){
 viewModelScope.launch {
-  jmClient.init()
- }
-}
+jmClient.init()}}
 
 ```
 
@@ -50,45 +48,11 @@ First create JMJoinMeetingData type object. Following are the properties of this
     meetingPin: "KkMK1",
     displayName: "John wick")
 
-_viewModelScope.launch(){_
-_jmClient.joinMeeting(joinMeetingData)_
-_}_
-
-
+viewModelScope.launch(){
+jmClient.joinMeeting(joinMeetingData)
+}
 ```
 
-#  Create Meeting Configuration
-Create a JMJoinMeetingConfig type object. Following are the properties of this object.
-
-|Property Name|	Type|	Description|
-| ------- | --- | --- |
-|userRole |JMUserRole |	Role of the user in the meeting. Possible values are .host, .speaker, .audience. If you are assigning .host value, please pass the token in its argument.|
-|isInitialAudioOn | Boolean | Initial Audio State of the user when user joins the meeting. If meeting is hard muted by a host, initial audio state will be muted and this setting will not take place. |
-|isInitialVideoOn |	Boolean  |	Initial Video State of the user when user joins the meeting.|
-```
- joinMeetingConfig = JMJoinMeetingConfig(
-    userRole: .host(hostToken: "MD5hQxGAwjW2"),
-    isInitialAudioOn: true,
-    isInitialVideoOn: true
-)
-```
-# Join Meeting with data and config
-After creating JMJoinMeetingData and JMJoinMeetingConfig objects, call joinMeeting method of JMClient instance.
-
-Following are the arguments of joinMeeting method.
-
-Argument Name	Type	Description
-data	JMJoinMeetingData	Meeting Data which include meeting id, pin and user display name.
-config	JMJoinMeetingConfig	Meeting Configuration which include user role, mic and camera initial states.
-client	JMClient?	A class conforming to JMClient protocol.
-
-```
-JMClient.instance.joinMeeting(
-    data: joinMeetingData,
-    config: joinMeetingConfig,
-    role: self
-)
-```
 
 # Meeting Controls Methods
 ### Below All Methods will be called via SDK
@@ -107,7 +71,7 @@ Parameter Name	Type	Description
 isMute	Boolean	Mute or Unmute Audio.
 Example
 ```
-JMClient.instance.muteAudio(isMute: true)
+jmClient.muteAudio(isMute: true)
 ```
 
 ## Mute/Unmute Local Video
@@ -124,7 +88,7 @@ Parameter Name	Type	Description
 isMute	Boolean	Mute or Unmute Video.
 Example
 ```
-JMClient.instance.muteVideo(isMute: false)
+jmClient.muteVideo(isMute: false)
 ```
 # SelfMute 
 ## self mute for local user in meeting 
@@ -136,7 +100,7 @@ fun muteSelfView(muteSelf: Boolean)
 
 ## Example 
 ```
-JMClient.instance.muteSelfView(muteSelf:true)
+jmClient.muteSelfView(muteSelf:true)
 ```
 
 
@@ -151,7 +115,7 @@ fun raiseHand()
 ## Example
 
 ```
-JMClient.instance.raiseHand()
+jmClient.raiseHand()
 ```
 # Lower Hand
 ## Lower Local user hand in meeting.
@@ -164,7 +128,7 @@ fun lowerHand()
  ### Example
 
 ```
-JMClient.instance.lowerHand()
+jmClient.lowerHand()
 ```
 
 # Hard Mute/Unmute User's Audio
@@ -175,7 +139,7 @@ JMClient.instance.lowerHand()
 ### Declaration
 
 ```
-fun hardMuteUnMuteParticipantsAudio(isMute: Boolean)
+suspend fun hardMuteUnMuteParticipantsAudio(isMute: Boolean)
 ```
 Parameters
 
@@ -183,7 +147,9 @@ Parameter Name	Type	Description
 isMute	Boolean	wheather hard mute is enabled or not.
  Example
 ```
-JMClient.instance.hardMuteUnMuteParticipantsAudio(isMute: true)
+viewModelScope.launch(){
+jmClient.hardMuteUnMuteParticipantsAudio(isMute: true)
+}
 ```
 # Soft Mute Users Audio
 ## This method do soft audio mute of all participants in meeting.
@@ -192,10 +158,14 @@ Important This method should be called only by Host or Co-host. If any normal us
 
 Declaration
 
-fun softMuteUnMuteParticipantsAudio()
-Usage Example
+suspend fun softMuteUnMuteParticipantsAudio()
+
+### Usage Example
+
 ```
-JMClient.instance.softMuteUnMuteParticipantsAudio()
+viewModelScope.launch(){
+jmClient.softMuteUnMuteParticipantsAudio()
+}
 ```
 
 # Lowers All Users Hands
@@ -205,11 +175,13 @@ Important This method should be called only by Host or Co-host. If any normal us
 
 ### Declaration
 ```
-fun lowerAllParticipantsRaisedHands()
+suspend fun lowerAllParticipantsRaisedHands()
 ```
  Example
 ```
-JMClient.instance.lowerAllParticipantsRaisedHands()
+viewModelScope.launch(){
+jmClient.lowerAllParticipantsRaisedHands()
+}
 ```
 
 # User Left Meeting
