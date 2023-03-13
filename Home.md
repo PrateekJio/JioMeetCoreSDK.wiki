@@ -196,15 +196,16 @@ jmClient.hardMuteUnMuteParticipantsAudio(isMute: true)
 }
 ```
 # Soft Mute Users Audio
-## This method do soft audio mute of all participants in meeting.
+ This method do soft audio mute of all participants in meeting.
 
-Important This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is soft audio muted, all participants audio will be muted. Users can unmute themselves.
+Important 
+This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is soft audio muted, all participants audio will be muted. Users can unmute themselves.
 
 Declaration
 
 suspend fun softMuteUnMuteParticipantsAudio()
 
-### Usage Example
+### Example
 
 ```
 viewModelScope.launch(){
