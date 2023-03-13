@@ -55,9 +55,7 @@ jmClient.joinMeeting(joinMeetingData)
 
 ### Meeting controls methods
 
- Below All Methods will be called via SDK
-
-Below All Methods will be called via SDK JMClient singleton instance.
+Below All Methods will be called via SDK ```JMClient``` singleton instance.
 
 ### Get Local User
 **Summary**
