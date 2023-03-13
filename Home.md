@@ -232,7 +232,7 @@ jmClient.softMuteUnMuteParticipantsAudio()
 ```
 
 ### Lowers All Users Hands
- **This method lowers all raised hands in the meeting.**
+ This method lowers all raised hands in the meeting.
 
 **Important** 
 This method should be called only by Host or Co-host. If any normal user try to perform this you will get error.
