@@ -184,13 +184,11 @@ jmClient.lowerAllParticipantsRaisedHands()
 }
 ```
 
-# Observations and callback  Meeting Events
+# Observations and callback Meeting Events
 
 The methods of JmClientEvent will be triggered by JioMeet SDK to notify updates happening in the meeting like user join/leave meeting, mic/video status updates of local and remote users, etc
 
-# User Joined Meeting Successfully
-
-## this function triggered when Local User Successfully joined a meeting.
+using below method you can get the callback - events from JmClient  
 
 ```
 viewModelScope.launch {   
@@ -201,11 +199,31 @@ viewModelScope.launch {
 
 ```
 
+# User Joined Meeting Successfully
+ this event triggered when Local User Successfully joined a meeting.
+
+```
+OnUserJoinMeeting(val meetingId: Int,val isMuted: Boolean)
+
+```
+# User Remote user joined Meeting Successfully 
+ this event trigger when remote User Successfully joined a meeting.
+```
+OnRemoteUserJoinMeeting(val meetingId: Int?,val user: String?)
+
+```
+# User Leave the meeting Succesfully
+ this event triggered when User Successfully leave the meeting 
+
+```
+OnUserLeaveMeeting(val uid: String)
+
+```
 
 
 
 # User Left Meeting
-## Triggered when a  Users leaves the meeting.
+ Triggered when a  Users leaves the meeting.
 
 Declaration
 ```
