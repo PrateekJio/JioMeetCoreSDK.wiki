@@ -31,7 +31,7 @@ jmClient.init()}}
 
 ```
 
-## Join Meeting
+### Join Meeting
 
 First create JMJoinMeetingData type object. Following are the properties of this object.
 
@@ -63,25 +63,26 @@ Below All Methods will be called via SDK JMClient singleton instance.
 
 This method returns Local user object in a meeting.
 
-Declaration
+**Declaration**
 ```kotlin
 fun getMeetingLocalUser() -> JioParticipant 
 
 ```
-Important
+**Important**
 
 Please call this method only when local user has joined meeting successfully.
 
 ### Get Remote Users
+
 **Summary**
 
 This method returns all remote users objects in a meeting.
 
-Declaration
+**Declaration**
 ```kotlin
 fun getMeetingRemoteUsers() -> List<JioParticipant>
 ```
-Important
+**Important**
 
 Please call this method only when local user has joined meeting successfully.
 
@@ -90,12 +91,13 @@ Please call this method only when local user has joined meeting successfully.
 
 This method returns all users objects in a meeting.
 
-Declaration
+**Declaration**
+
 ```kotlin
 fun getMeetingUsers() -> List<JioParticipant>
 
 ```
-Important
+**Important**
 
 Please call this method only when local user has joined meeting successfully.
 
@@ -104,6 +106,7 @@ Please call this method only when local user has joined meeting successfully.
  This method mute or unmute local user Audio.
 
 **Declaration**
+
 ```kotlin
   fun muteAudio(isMute: Boolean)
 ```
@@ -116,12 +119,14 @@ Please call this method only when local user has joined meeting successfully.
 | isMute | Boolean | Mute or Unmute Audio. |
 
 **Example**
+
 ```kotlin
 jmClient.muteAudio(isMute: true)
 ```
 
-## Mute/Unmute Local Video
-### Summary This method mute or unmute local user Video.
+### Mute/Unmute Local Video
+ **Summary**
+ This method mute or unmute local user Video
 
 **Declaration**
 
@@ -134,12 +139,15 @@ Parameters
 | Parameter Name | Type | Description |
 | ------- | --- | --- |
 | isMute | Boolean | Mute or Unmute Video. |
+
 **Example**
 ```kotlin
 jmClient.muteVideo(isMute: false)
 ```
 ### SelfMute 
-## self mute for local user in meeting 
+ 
+**summary** 
+self mute for local user in meeting 
 
 **Declaration**
 ```kotlin
@@ -183,7 +191,9 @@ jmClient.lowerHand()
 ### Hard Mute/Unmute User's Audio
  **This method do hard audio mute of all participants in meeting.**
 
- Important This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is hard audio muted, only host and co-host will be able to unmute themselves.
+ **Important** 
+
+This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is hard audio muted, only host and co-host will be able to unmute themselves.
 
 **Declaration**
 
@@ -195,6 +205,7 @@ suspend fun hardMuteUnMuteParticipantsAudio(isMute: Boolean)
 | Parameter Name | Type | Description |
 | ------- | --- | --- |
 | isMute | Boolean | wheather hard mute is enabled or not. |
+
  **Example**
 ```kotlin
 viewModelScope.launch(){
@@ -240,7 +251,7 @@ jmClient.lowerAllParticipantsRaisedHands()
 
 The methods of JmClientEvent will be triggered by JioMeet SDK to notify updates happening in the meeting like user join/leave meeting, mic/video status updates of local and remote users, etc
 
-using below method you can get the callback - events from JmClient  
+using below events you can get the callback - events from JmClient  
 
 ```kotlin
 viewModelScope.launch {   
@@ -260,6 +271,7 @@ OnUserJoinMeeting(val meetingId: Int,val isMuted: Boolean)
 ```
 ### User Remote user joined Meeting Successfully 
  this event trigger when remote User Successfully joined a meeting.
+
 ```kotlin
 OnRemoteUserJoinMeeting(val meetingId: Int?,val user: String?)
 
@@ -283,7 +295,8 @@ OnUserLeaveMeeting(val uid: String)
 
 
 ### JMNetworkQuality
-Description
+
+**Description**
 
 Network quality in meeting
 
