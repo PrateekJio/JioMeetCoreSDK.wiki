@@ -215,10 +215,11 @@ jmClient.softMuteUnMuteParticipantsAudio()
 }
 ```
 
-###Lowers All Users Hands
+### Lowers All Users Hands
  **This method lowers all raised hands in the meeting.**
 
-Important This method should be called only by Host or Co-host. If any normal user try to perform this you will get error.
+**Important** 
+This method should be called only by Host or Co-host. If any normal user try to perform this you will get error.
 
 **Declaration**
 ```kotlin
@@ -282,7 +283,7 @@ Description
 
 Network quality in meeting
 
-Declaration
+**Declaration**
 ```kotlin
 public enum JMNetworkQuality : Int {
     case goodExperience
@@ -291,7 +292,6 @@ public enum JMNetworkQuality : Int {
     case detecting
 }
 ```
-
 
 |Value Name | Description|
 |-- | --|
