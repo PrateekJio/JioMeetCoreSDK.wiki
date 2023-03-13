@@ -283,6 +283,7 @@ OnUserJoinMeeting(val meetingId: Int,val isMuted: Boolean)
 
 ```kotlin
 OnRemoteUserJoinMeeting(val meetingId: Int?,val user: String?)
+```
 
 ### User Video Status get change succesfully
 
