@@ -7,7 +7,7 @@ Please use https://github.com/JioMeet/JioMeet-SDK-AndroidNativeSDK.git to add aa
 ### Permissions
 Adding Permissions - Since a video calling app needs camera/record-audio permissions you'll need this for the apps to work.
 
- Downloading,Camera, Recording Audio and Internet permissions are required. Add them to your manifest.
+ Camera, Recording Audio and Internet permissions are required. Add them to your manifest.
  ```kotlin
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
