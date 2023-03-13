@@ -14,16 +14,15 @@ Adding Permissions - Since a video calling app needs camera/record-audio permiss
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-# Adding aar file 
+## Adding aar file 
 Please use https://github.com/JioMeet/JioMeet-SDK-AndroidNativeSDK.git to add aar file of jioMeet SDK on libs folder of your project.
 
 
-# Initialisation 
+## Initialisation 
 we will be initialise the JMClient with the help of Android View Model  
  
 ## example 
-
-```
+```kotlin
 class JMClientViewModel @Inject constructor(private val jmClient: JMClient()):ViewModel{
 
 fun initJMClient(){
@@ -42,7 +41,7 @@ First create JMJoinMeetingData type object. Following are the properties of this
 | meetingPin |	String |	Meeting PIN of the meeting user is going to join.|
 | displayName |	String |	Display Name with which user is going to join the meeting.|
 
-```
+```kotlin
  joinMeetingData = JMJoinMeetingData(
     meetingId: "8591303436",
     meetingPin: "KkMK1",
@@ -54,18 +53,18 @@ jmClient.joinMeeting(joinMeetingData)
 ```
 
 
-# Meeting Controls Methods
+## Meeting Controls Methods
  Below All Methods will be called via SDK
 
 Below All Methods will be called via SDK JMClient singleton instance.
 
-## Get Local User
+### Get Local User
 Summary
 
 This method returns Local user object in a meeting.
 
 Declaration
-```
+```kotlin
 fun getMeetingLocalUser() -> JioParticipant 
 
 ```
@@ -73,20 +72,20 @@ Important
 
 Please call this method only when local user has joined meeting successfully.
 
-## Get Remote Users
+### Get Remote Users
 Summary
 
 This method returns all remote users objects in a meeting.
 
 Declaration
-```
+```kotlin
 fun getMeetingRemoteUsers() -> List<JioParticipant>
 ```
 Important
 
 Please call this method only when local user has joined meeting successfully.
 
-## Get All Users
+### Get All Users
 Summary
 
 This method returns all users objects in a meeting.
