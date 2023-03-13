@@ -186,10 +186,11 @@ jmClient.lowerHand()
 ```kotlin
 suspend fun hardMuteUnMuteParticipantsAudio(isMute: Boolean)
 ```
-Parameters
+**Parameters**
 
-Parameter Name	Type	Description
-isMute	Boolean	wheather hard mute is enabled or not.
+| Parameter Name | Type | Description |
+| ------- | --- | --- |
+| isMute | Boolean | wheather hard mute is enabled or not. |
  **Example**
 ```kotlin
 viewModelScope.launch(){
@@ -266,19 +267,14 @@ OnUserLeaveMeeting(val uid: String)
 
 ```
 
-
-
-## User Left Meeting
+### User Left Meeting
  Triggered when a  Users leaves the meeting.
 
 **Declaration**
 ```kotlin
- fun leaveMeeting(deviceId: String?)
+ fun leaveMeeting()
 ```
 
-| Argument Name | Type  | Description|
-| ------- | --- | --- |
-| data | JMJoinMeetingData | Meeting Data which include meeting id, pin and user display name. |
 
 
 ### JMNetworkQuality
