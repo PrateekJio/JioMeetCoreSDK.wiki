@@ -252,7 +252,11 @@ jmClient.lowerAllParticipantsRaisedHands()
 
 The methods of JmClientEvent will be triggered by JioMeet SDK to notify updates happening in the meeting like user join/leave meeting, mic/video status updates of local and remote users, etc
 
+**Important**
+
 using below events you can get the callback - events from JmClient  
+
+**example**
 
 ```kotlin
 viewModelScope.launch {   
@@ -266,6 +270,7 @@ viewModelScope.launch {
 ### User Joined Meeting Successfully
  this event triggered when Local User Successfully joined a meeting.
 
+**Declaration**
 ```kotlin
 OnUserJoinMeeting(val meetingId: Int,val isMuted: Boolean)
 
@@ -273,13 +278,37 @@ OnUserJoinMeeting(val meetingId: Int,val isMuted: Boolean)
 ### User Remote user joined Meeting Successfully 
  this event trigger when remote User Successfully joined a meeting.
 
+
+**Declaration**
+
 ```kotlin
 OnRemoteUserJoinMeeting(val meetingId: Int?,val user: String?)
 
+### User Video Status get change succesfully
+
+this event triggered when User Successfully change the video status of the meeting
+
+**Declaration**
+```kotlin
+OnUserVideoStatusChanged(val meetingId: Int,val user:String,val isMuted:Boolean)
+
 ```
+
+### User Audio Status get change successfully 
+
+this event triggered when User Successfully change the audio status of the meeting 
+
+**Declaration**
+```kotlin 
+OnUserAudioStateChanged(val meetingId: Int,val user:String,val isMuted:Boolean) 
+
+```
+
+
 ### User Leave the meeting Succesfully
  this event triggered when User Successfully leave the meeting 
 
+**Declaration**
 ```kotlin
 OnUserLeaveMeeting(val uid: String)
 
