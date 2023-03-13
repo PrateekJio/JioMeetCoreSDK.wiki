@@ -55,11 +55,55 @@ jmClient.joinMeeting(joinMeetingData)
 
 
 # Meeting Controls Methods
-### Below All Methods will be called via SDK
+ Below All Methods will be called via SDK
 
-### Summary This method mute or unmute local user Audio.
+Below All Methods will be called via SDK JMClient singleton instance.
 
-## Declaration
+## Get Local User
+Summary
+
+This method returns Local user object in a meeting.
+
+Declaration
+```
+fun getMeetingLocalUser() -> JioParticipant 
+
+```
+Important
+
+Please call this method only when local user has joined meeting successfully.
+
+## Get Remote Users
+Summary
+
+This method returns all remote users objects in a meeting.
+
+Declaration
+```
+fun getMeetingRemoteUsers() -> List<JioParticipant>
+```
+Important
+
+Please call this method only when local user has joined meeting successfully.
+
+Get All Users
+Summary
+
+This method returns all users objects in a meeting.
+
+Declaration
+```
+fun getMeetingUsers() -> List<JioParticipant>
+
+```
+Important
+
+Please call this method only when local user has joined meeting successfully.
+
+
+ Summary This method mute or unmute local user Audio.
+
+# Declaration
 ```
   fun muteAudio(isMute: Boolean)
 ```
