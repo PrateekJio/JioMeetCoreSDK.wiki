@@ -100,7 +100,7 @@ fun getMeetingUsers() -> List<JioParticipant>
 
 Please call this method only when local user has joined meeting successfully.
 
-
+### Mute/Unmute Local Audio
  **Summary** 
  This method mute or unmute local user Audio.
 
