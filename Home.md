@@ -53,7 +53,8 @@ jmClient.joinMeeting(joinMeetingData)
 ```
 
 
-### Meeting Controls Methods
+### Meeting controls methods
+
  Below All Methods will be called via SDK
 
 Below All Methods will be called via SDK JMClient singleton instance.
@@ -110,7 +111,9 @@ Please call this method only when local user has joined meeting successfully.
 ```kotlin
   fun muteAudio(isMute: Boolean)
 ```
- Important  Please note if you are a normal user and host has done hard audio mute, you will not be able to unmute yourself. Please check whether room is hard muted or not before unmuting yourself.
+ **Important**
+  
+**Please note** if you are a normal user and host has done hard audio mute, you will not be able to unmute yourself. Please check whether room is hard muted or not before unmuting yourself.
 
 ### Parameters
 
