@@ -111,8 +111,9 @@ Please call this method only when local user has joined meeting successfully.
 
 ### Parameters
 
-Parameter Name	Type	Description
-isMute	Boolean	Mute or Unmute Audio.
+| Parameter Name | Type |Description|
+| ---  | ---  |
+|isMute	| Boolean | Mute or Unmute Audio.|
 **Example**
 ```kotlin
 jmClient.muteAudio(isMute: true)
