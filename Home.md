@@ -63,7 +63,7 @@ jmClient.joinMeeting(joinMeetingData)
 ```
   fun muteAudio(isMute: Boolean)
 ```
-## Important  Please not if you are a normal user and host has done hard audio mute, you will not be able to unmute yourself. Please check wether room is hard muted or not before unmuting yourself.
+ Important  Please note if you are a normal user and host has done hard audio mute, you will not be able to unmute yourself. Please check whether room is hard muted or not before unmuting yourself.
 
 ### Parameters
 
@@ -196,7 +196,7 @@ jmClient.lowerAllParticipantsRaisedHands()
 viewModelScope.launch {   
  jmClient.observeJmClientEvent().collect {    
     when(it) {          
-  is OnRemoteUserJoin -> {            }}  
+  is OnUserJoinMeeting -> {            }}  
   }}
 
 ```
