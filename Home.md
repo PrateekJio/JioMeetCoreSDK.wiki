@@ -1,6 +1,9 @@
 # Core SDK Documentation
 ## SDK Implementation 
 
+## Adding aar file 
+Please use https://github.com/JioMeet/JioMeet-SDK-AndroidNativeSDK.git to add aar file of jioMeet SDK on libs folder of your project.
+
 ## Permissions
 Adding Permissions - Since a video calling app needs camera/record-audio permissions you'll need this for the apps to work.
 
@@ -14,14 +17,11 @@ Adding Permissions - Since a video calling app needs camera/record-audio permiss
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-## Adding aar file 
-Please use https://github.com/JioMeet/JioMeet-SDK-AndroidNativeSDK.git to add aar file of jioMeet SDK on libs folder of your project.
-
 
 ## Initialisation 
 we will be initialise the JMClient with the help of Android View Model  
  
-## example 
+**example** 
 ```kotlin
 class JMClientViewModel @Inject constructor(private val jmClient: JMClient()):ViewModel{
 
@@ -59,7 +59,7 @@ jmClient.joinMeeting(joinMeetingData)
 Below All Methods will be called via SDK JMClient singleton instance.
 
 ### Get Local User
-Summary
+**Summary**
 
 This method returns Local user object in a meeting.
 
@@ -73,7 +73,7 @@ Important
 Please call this method only when local user has joined meeting successfully.
 
 ### Get Remote Users
-Summary
+**Summary**
 
 This method returns all remote users objects in a meeting.
 
@@ -86,7 +86,7 @@ Important
 Please call this method only when local user has joined meeting successfully.
 
 ### Get All Users
-Summary
+**Summary**
 
 This method returns all users objects in a meeting.
 
@@ -100,9 +100,10 @@ Important
 Please call this method only when local user has joined meeting successfully.
 
 
- Summary This method mute or unmute local user Audio.
+ **Summary** 
+ This method mute or unmute local user Audio.
 
-# Declaration
+**Declaration**
 ```
   fun muteAudio(isMute: Boolean)
 ```
@@ -112,7 +113,7 @@ Please call this method only when local user has joined meeting successfully.
 
 Parameter Name	Type	Description
 isMute	Boolean	Mute or Unmute Audio.
-Example
+**Example**
 ```
 jmClient.muteAudio(isMute: true)
 ```
@@ -120,7 +121,7 @@ jmClient.muteAudio(isMute: true)
 ## Mute/Unmute Local Video
 ### Summary This method mute or unmute local user Video.
 
-Declaration
+**Declaration**
 
 ```
 fun muteVideo(isMute: Boolean)
@@ -129,57 +130,58 @@ Parameters
 
 Parameter Name	Type	Description
 isMute	Boolean	Mute or Unmute Video.
-Example
+**Example**
 ```
 jmClient.muteVideo(isMute: false)
 ```
 # SelfMute 
 ## self mute for local user in meeting 
 
-### Declaration
+**Declaration**
 ```
 fun muteSelfView(muteSelf: Boolean) 
 ```
 
-## Example 
+**Example** 
 ```
 jmClient.muteSelfView(muteSelf:true)
 ```
 
 
-# Raise Hand
-##  Raise Local user hand in meeting.
+## Raise Hand
+###  Raise Local user hand in meeting.
 
-### Declaration
+**Declaration**
 
 ```
 fun raiseHand()
 ```
-## Example
+**Example**
 
 ```
 jmClient.raiseHand()
 ```
-# Lower Hand
-## Lower Local user hand in meeting.
+### Lower Hand
 
-### Declaration
+ Lower Local user hand in meeting.
+
+**Declaration**
 
 ```
 fun lowerHand()
 ```
- ### Example
+ **Example**
 
 ```
 jmClient.lowerHand()
 ```
 
-# Hard Mute/Unmute User's Audio
-## This method do hard audio mute of all participants in meeting.
+##Hard Mute/Unmute User's Audio
+ **This method do hard audio mute of all participants in meeting.**
 
  Important This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is hard audio muted, only host and co-host will be able to unmute themselves.
 
-### Declaration
+**Declaration**
 
 ```
 suspend fun hardMuteUnMuteParticipantsAudio(isMute: Boolean)
@@ -188,23 +190,23 @@ Parameters
 
 Parameter Name	Type	Description
 isMute	Boolean	wheather hard mute is enabled or not.
- Example
+ **Example**
 ```
 viewModelScope.launch(){
 jmClient.hardMuteUnMuteParticipantsAudio(isMute: true)
 }
 ```
-# Soft Mute Users Audio
+## Soft Mute Users Audio
  This method do soft audio mute of all participants in meeting.
 
 Important 
 This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is soft audio muted, all participants audio will be muted. Users can unmute themselves.
 
-Declaration
+**Declaration**
 
 suspend fun softMuteUnMuteParticipantsAudio()
 
-### Example
+**Example**
 
 ```
 viewModelScope.launch(){
@@ -212,16 +214,16 @@ jmClient.softMuteUnMuteParticipantsAudio()
 }
 ```
 
-# Lowers All Users Hands
-## This method lowers all raised hands in the meeting.
+###Lowers All Users Hands
+ **This method lowers all raised hands in the meeting.**
 
 Important This method should be called only by Host or Co-host. If any normal user try to perform this you will get error.
 
-### Declaration
+**Declaration**
 ```
 suspend fun lowerAllParticipantsRaisedHands()
 ```
- Example
+ **Example**
 ```
 viewModelScope.launch(){
 jmClient.lowerAllParticipantsRaisedHands()
@@ -243,20 +245,20 @@ viewModelScope.launch {
 
 ```
 
-# User Joined Meeting Successfully
+### User Joined Meeting Successfully
  this event triggered when Local User Successfully joined a meeting.
 
 ```
 OnUserJoinMeeting(val meetingId: Int,val isMuted: Boolean)
 
 ```
-# User Remote user joined Meeting Successfully 
+### User Remote user joined Meeting Successfully 
  this event trigger when remote User Successfully joined a meeting.
 ```
 OnRemoteUserJoinMeeting(val meetingId: Int?,val user: String?)
 
 ```
-# User Leave the meeting Succesfully
+### User Leave the meeting Succesfully
  this event triggered when User Successfully leave the meeting 
 
 ```
@@ -266,10 +268,10 @@ OnUserLeaveMeeting(val uid: String)
 
 
 
-# User Left Meeting
+## User Left Meeting
  Triggered when a  Users leaves the meeting.
 
-Declaration
+**Declaration**
 ```
  fun leaveMeeting(deviceId: String?)
 ```
