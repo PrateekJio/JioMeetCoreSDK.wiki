@@ -137,7 +137,7 @@ Parameters
 ```kotlin
 jmClient.muteVideo(isMute: false)
 ```
-# SelfMute 
+### SelfMute 
 ## self mute for local user in meeting 
 
 **Declaration**
