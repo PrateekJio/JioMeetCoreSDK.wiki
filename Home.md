@@ -279,3 +279,41 @@ Declaration
 | data | JMJoinMeetingData | Meeting Data which include meeting id, pin and user display name. |
 
 
+## JMNetworkQuality
+Description
+
+Network quality in meeting
+
+Declaration
+```
+public enum JMNetworkQuality : Int {
+    case goodExperience
+    case lowQuality
+    case audioOnly
+    case detecting
+}
+```
+
+
+|Value Name | Description|
+|-- | --|
+|goodExperience | Network quality is good and stable.|
+|lowQuality | Network quality is not good. User will get low resolution video streams of remote users.|
+|audioOnly | Network quality is very bad. User can unsubscribe all remote video streams and only subscibe remote audio streams until network got restored to good.|
+|detecting | Network quality in unknown|
+
+
+
+
+
+Value Name | Description
+-- | --
+goodExperience | Network quality is good and stable.
+lowQuality | Network quality is not good. User will get low resolution video streams of remote users.
+audioOnly | Network quality is very bad. User can unsubscribe all remote video streams and only subscibe remote audio streams until network got restored to good.
+detecting | Network quality in unknown
+
+
+
+
+
