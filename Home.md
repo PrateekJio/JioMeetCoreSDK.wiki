@@ -45,11 +45,14 @@ First create JMJoinMeetingData type object. Following are the properties of this
     meetingPin: "KkMK1",
     displayName: "John wick")
 
+```
+
+**Decalaration**
+```kotlin
 viewModelScope.launch(){
 jmClient.joinMeeting(joinMeetingData)
 }
 ```
-
 
 ### Meeting controls methods
 
