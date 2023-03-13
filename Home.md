@@ -11,7 +11,7 @@ Adding Permissions - Since a video calling app needs camera/record-audio permiss
  ```kotlin
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" />
+ 
  
 ```
 
