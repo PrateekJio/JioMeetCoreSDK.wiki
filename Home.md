@@ -8,7 +8,7 @@ Please use https://github.com/JioMeet/JioMeet-SDK-AndroidNativeSDK.git to add aa
 Adding Permissions - Since a video calling app needs camera/record-audio permissions you'll need this for the apps to work.
 
  Downloading,Camera, Recording Audio and Internet permissions are required. Add them to your manifest.
- ```
+ ```kotlin
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -111,9 +111,9 @@ Please call this method only when local user has joined meeting successfully.
 
 ### Parameters
 
-| Parameter Name | Type |Description|
-| ---  | ---  |
-|isMute	| Boolean | Mute or Unmute Audio.|
+| Parameter Name | Type | Description |
+| ------- | --- | --- |
+| isMute | Boolean | Mute or Unmute Audio. |
 **Example**
 ```kotlin
 jmClient.muteAudio(isMute: true)
@@ -129,8 +129,10 @@ fun muteVideo(isMute: Boolean)
 ```
 Parameters
 
-Parameter Name	Type	Description
-isMute	Boolean	Mute or Unmute Video.
+
+| Parameter Name | Type | Description |
+| ------- | --- | --- |
+| isMute | Boolean | Mute or Unmute Video. |
 **Example**
 ```kotlin
 jmClient.muteVideo(isMute: false)
@@ -177,7 +179,7 @@ fun lowerHand()
 jmClient.lowerHand()
 ```
 
-##Hard Mute/Unmute User's Audio
+### Hard Mute/Unmute User's Audio
  **This method do hard audio mute of all participants in meeting.**
 
  Important This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is hard audio muted, only host and co-host will be able to unmute themselves.
@@ -201,7 +203,7 @@ jmClient.hardMuteUnMuteParticipantsAudio(isMute: true)
 ### Soft Mute Users Audio
  This method do soft audio mute of all participants in meeting.
 
-Important 
+***Important*** 
 This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is soft audio muted, all participants audio will be muted. Users can unmute themselves.
 
 **Declaration**
