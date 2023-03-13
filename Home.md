@@ -86,7 +86,7 @@ Important
 
 Please call this method only when local user has joined meeting successfully.
 
-Get All Users
+## Get All Users
 Summary
 
 This method returns all users objects in a meeting.
