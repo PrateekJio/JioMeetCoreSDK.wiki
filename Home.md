@@ -186,7 +186,7 @@ jmClient.lowerAllParticipantsRaisedHands()
 
 # Observations and callback  Meeting Events
 
-## The methods of JmClientEvent will be triggered by JioMeet SDK to notify updates happening in the meeting like user join/leave meeting, mic/video status updates of local and remote users, etc
+The methods of JmClientEvent will be triggered by JioMeet SDK to notify updates happening in the meeting like user join/leave meeting, mic/video status updates of local and remote users, etc
 
 # User Joined Meeting Successfully
 
