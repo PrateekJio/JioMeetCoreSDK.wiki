@@ -186,7 +186,7 @@ This method should be called only by Host or Co-host. If any normal user try to 
 **Declaration**
 
 ```kotlin
-suspend fun hardMuteUnMuteParticipantsAudio(isMute: Boolean)
+ fun hardMuteUnMuteParticipantsAudio(isMute: Boolean)
 ```
 **Parameters**
 
@@ -208,7 +208,7 @@ This method should be called only by Host or Co-host. If any normal user try to 
 
 **Declaration**
 ```kotlin
-suspend fun softMuteUnMuteParticipantsAudio()
+ fun softMuteUnMuteParticipantsAudio()
 ```
 **Example**
 
@@ -226,7 +226,7 @@ This method should be called only by Host or Co-host. If any normal user try to 
 
 **Declaration**
 ```kotlin
-suspend fun lowerAllParticipantsRaisedHands()
+fun lowerAllParticipantsRaisedHands()
 ```
  **Example**
 ```koltin
