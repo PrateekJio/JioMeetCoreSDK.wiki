@@ -65,7 +65,7 @@ This method returns Local user object in a meeting.
 
 **Declaration**
 ```kotlin
-fun getMeetingLocalUser() -> JioParticipant 
+fun getMeetingLocalUser() -> JMMeetingUser 
 
 ```
 **Important**
@@ -80,7 +80,7 @@ This method returns all remote users objects in a meeting.
 
 **Declaration**
 ```kotlin
-fun getMeetingRemoteUsers() -> List<JioParticipant>
+fun getMeetingRemoteUsers() -> List<JMMeetingUser>
 ```
 **Important**
 
@@ -94,7 +94,7 @@ This method returns all users objects in a meeting.
 **Declaration**
 
 ```kotlin
-fun getMeetingUsers() -> List<JioParticipant>
+fun getMeetingUsers() -> List<JMMeetingUser>
 
 ```
 **Important**
