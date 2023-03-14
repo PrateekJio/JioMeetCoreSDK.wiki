@@ -146,20 +146,6 @@ Parameters
 ```kotlin
 jmClient.muteVideo(isMute: false)
 ```
-### SelfMute 
- 
-**summary** 
-self mute for local user in meeting 
-
-**Declaration**
-```kotlin
-fun muteSelfView(muteSelf: Boolean) 
-```
-
-**Example** 
-```kotlin
-jmClient.muteSelfView(muteSelf:true)
-```
 
 
 ### Raise Hand
