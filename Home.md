@@ -122,7 +122,7 @@ When a remote user joins the meeting, by default you will not be able to hear hi
 Parameter Name | Type | Description
 -- | -- | --
 uid | String | UID of remote user.
-isSubscribe | Bool | Wether to Subscribe Remote User's Audio or not.
+isSubscribe | Boolean | Wether to Subscribe Remote User's Audio or not.
 
 
 ### Subscribe/Unsubscribe Remote User Video
@@ -144,7 +144,7 @@ When a remote user joins the meeting, by default you will not be able to observe
 
 Parameter Name | Type | Description
 -- | -- | --
-uid | String | UID of remote user.
+id | String | ID of remote user.
 isSubscribe | Boolean | Wether to Subscribe Remote User's Video or not.
 
 
