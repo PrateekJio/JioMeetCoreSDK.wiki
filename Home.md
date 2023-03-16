@@ -303,7 +303,7 @@ viewModelScope.launch {
 
 **Declaration**
 ```kotlin
-OnUserJoinMeeting(val meetingId: Int,val isMuted: Boolean)
+OnUserJoinMeeting(val meeting: JMMeeting, val user: JMMeetingUser)
 
 ```
 ### User Remote user joined Meeting Successfully 
@@ -313,7 +313,7 @@ OnUserJoinMeeting(val meetingId: Int,val isMuted: Boolean)
 **Declaration**
 
 ```kotlin
-OnRemoteUserJoinMeeting(val meetingId: Int?,val user: String?)
+OnRemoteUserJoinMeeting(val meeting: JMMeeting,val user: JMMeetingUser)
 ```
 
 ### User Video Status get change succesfully
@@ -322,7 +322,7 @@ this event triggered when User Successfully change the video status of the meeti
 
 **Declaration**
 ```kotlin
-OnUserVideoStatusChanged(val meeting: JMMeeting, val user: JMMeetingUser, val isMuted:Boolean)
+OnUserVideoStatusChanged(val meeting: JMMeeting, val user: JMMeetingUser,val isMuted:Boolean)
 
 ```
 
@@ -342,7 +342,7 @@ OnUserAudioStateChanged(val meeting: JMMeeting,val user: JMMeetingUser) isMuted:
 
 **Declaration**
 ```kotlin
-OnUserLeaveMeeting(val uid: String)
+OnUserLeaveMeeting(val id: String)
 
 ```
 
