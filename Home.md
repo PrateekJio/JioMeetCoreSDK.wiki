@@ -198,34 +198,26 @@ Parameters
 jmClient.muteVideo(isMute: false)
 ```
 
+### Raise/Lower Hand
 
-### Raise Hand
- **Raise Local user hand in meeting.**
+**Summary**
 
-**Declaration**
-
-```kotlin
-fun raiseHand()
-```
-**Example**
-
-```kotlin
-jmClient.raiseHand()
-```
-### Lower Hand
-
- Lower Local user hand in meeting.
+Raise or Lower Local user hand in meeting.
 
 **Declaration**
+```kotlin
+fun raiseHand(isRaised: Bool)
+```
+**Usage Example**
 
 ```kotlin
-fun lowerHand()
-```
- **Example**
+jmClient.raiseHand(isRaise: true)```
+**Parameters**
 
-```kotlin
-jmClient.lowerHand()
-```
+| Parameter Name | Type  | Description  |
+| ------- | --- | --- |
+| isRaise | Bool | `true` to Raise Hand and `false` to lower hand. |
+
 
 ### Hard Mute/Unmute User's Audio
  **This method do hard audio mute of all participants in meeting.**
