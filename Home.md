@@ -362,7 +362,7 @@ OnUserLeaveMeeting(val uid: String)
 ```
 
 
-## Classes,Sealed class, data class and Enums
+## Sealed class, data class and Enums
 
 Below is lists of all the definitions of Classes, sealed class, data class and the enums for Android
 
@@ -514,7 +514,7 @@ isHardAudioMute | Bool | Is Current Meeting Hard Audio Muted.
 Meeting User Object
 
 **Declaration**
-
+```kotlin
 data class JMMeetingUser(val id: String, var userId: String, var displayName: String) {
     var isHost: Boolean = false
     var isCoHost: Boolean = false
@@ -525,7 +525,7 @@ data class JMMeetingUser(val id: String, var userId: String, var displayName: St
     var isLoudest: Boolean = false
     var isSharingScreen: Boolean = false
 }
-
+```
 
 ### JMNetworkQuality
 
