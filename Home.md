@@ -528,11 +528,11 @@ Network quality in meeting
 
 **Declaration**
 ```kotlin
-public enum JMNetworkQuality : Int {
-    case goodExperience
-    case lowQuality
-    case audioOnly
-    case detecting
+data class JMNetworkQuality : Int {
+    var goodExperience : Int = 0,
+    var lowQuality :Int = 0,
+    var audioOnly :Int = 0,
+    var detecting :Int = 0
 }
 ```
 
