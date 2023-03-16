@@ -121,7 +121,7 @@ When a remote user joins the meeting, by default you will not be able to hear hi
 
 Parameter Name | Type | Description
 -- | -- | --
-uid | String | UID of remote user.
+id | String | ID of remote user.
 isSubscribe | Boolean | Wether to Subscribe Remote User's Audio or not.
 
 
@@ -494,10 +494,10 @@ data class JMMeeting(
 Property | Type | Description
 -- | -- | --
 meetingID | String | Meeting ID.
-participants | [JMMeetingUser] | All Users in meeting (Local + Remote).
-localParticipant | JMMeetingUser | Local User Object.
-remoteParticipants | [JMMeetingUser] | Remote Users Objects.
-isHardAudioMute | Bool | Is Current Meeting Hard Audio Muted.
+participants | List<JMMeetingUser> | All Users in meeting (Local + Remote).
+localParticipant | List<JMMeetingUser> | Local User Object.
+remoteParticipants | List<JMMeetingUser> | Remote Users Objects.
+isHardAudioMute | Boolean | Is Current Meeting Hard Audio Muted.
 
 
 ### JMMeetingUser
