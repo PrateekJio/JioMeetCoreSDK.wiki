@@ -362,9 +362,9 @@ OnUserLeaveMeeting(val uid: String)
 ```
 
 
-## Classes, Structs and Enums
+## Classes,Sealed class, data class and Enums
 
-**Below is lists of all the definitions of Classes, sealed class, data class and the enums for Android**
+Below is lists of all the definitions of Classes, sealed class, data class and the enums for Android
 
 ### JMJoinMeetingData
 
@@ -375,12 +375,12 @@ Meeting Join Data
 **Declaration**
 
 ```kotlin
-
 data class JMJoinMeetingData(
     val meetingId: String,
     val meetingPin: String,
     val displayName: String
-)```
+)
+```
 
 **Properties**
 
