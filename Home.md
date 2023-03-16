@@ -322,7 +322,7 @@ this event triggered when User Successfully change the video status of the meeti
 
 **Declaration**
 ```kotlin
-OnUserVideoStatusChanged(val meetingId: Int,val user:String,val isMuted:Boolean)
+OnUserVideoStatusChanged(meeting: JMMeeting, user: JMMeetingUser, val isMuted:Boolean)
 
 ```
 
