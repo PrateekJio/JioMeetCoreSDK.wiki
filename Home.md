@@ -211,7 +211,8 @@ fun raiseHand(isRaised: Bool)
 **Usage Example**
 
 ```kotlin
-jmClient.raiseHand(isRaise: true)```
+jmClient.raiseHand(isRaise: true)
+```
 **Parameters**
 
 | Parameter Name | Type  | Description  |
