@@ -221,7 +221,7 @@ jmClient.raiseHand(isRaise: true)
 
 
 ### Hard Mute/Unmute User's Audio
- **This method do hard audio mute of all participants in meeting.**
+ This method do hard audio mute of all participants in meeting.
 
  **Important** 
 
