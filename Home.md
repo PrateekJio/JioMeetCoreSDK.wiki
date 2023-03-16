@@ -362,6 +362,42 @@ OnUserLeaveMeeting(val uid: String)
 ```
 
 
+## Classes, Structs and Enums
+
+**Below is lists of all the definitions of Classes, sealed class, data class and the enums for Android**
+
+### JMJoinMeetingData
+
+**Description**
+
+Meeting Join Data
+
+**Declaration**
+
+```kotlin
+
+data class JMJoinMeetingData(
+    val meetingId: String,
+    val meetingPin: String,
+    val displayName: String
+)```
+
+**Properties**
+
+| Property Name | Type | Description |
+| ------- | --- | --- |
+| meetingId | String | Meeting ID of the meeting user is going to join. |
+| meetingPin | String | Meeting PIN of the meeting user is going to join. |
+| displayName | String | Display Name with which user is going to join the meeting. |
+
+
+
+
+
+
+
+
+
 
 ### JMNetworkQuality
 
