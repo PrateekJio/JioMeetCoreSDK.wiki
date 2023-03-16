@@ -392,11 +392,139 @@ data class JMJoinMeetingData(
 
 
 
+### JMUserRole
+
+**Description**
+
+User Role in meeting.
+
+**Declaration**
+
+```kotlin 
+sealed interface JMUserRole
+data class Host(val hostToken: String) : JMUserRole
+object Speaker : JMUserRole
+object Audience : JMUserRole
+
+```
+
+**Values**
 
 
 
+Value Name | Description
+-- | --
+host(hostToken: String) | User role is Host. Please pass token in associated Value.
+speaker | User Role is Speaker. User can send his Audio+Video Streams and also can see Remote Users Streams.
+audience | User Role is Audience. User cannot send his Audio+Video Streams. He can only see Remote Users Streams.
 
 
+### JMJoinMeetingConfig
+
+**Description**
+
+Meeting Join Configurations like user role, initial audio and video state, etc.
+
+**Declaration**
+
+```kotlin
+data class JMJoinMeetingConfig(
+    val userRole: JMUserRole,
+    val isInitialAudioOn: Boolean,
+    val isInitialVideoOn: Boolean,
+    val canShareScreen: Boolean = false,
+    val canShareWhiteBoard: Boolean = false
+)
+```
+
+**Properties**
+
+Property Name | Type | Description
+-- | -- | --
+userRole | JMUserRole | Role of the user in the meeting.
+isInitialAudioOn | Bool | Initial Audio State of the user when user joins the meeting. If meeting is hard muted by a host, initial audio state will be muted and this setting will not take place.
+isInitialVideoOn | Bool | Initial Video State of the user when user joins the meeting.
+
+
+### JMMeetingJoinError
+
+**Description**
+
+Error while joining meeting.
+**Declaration**
+
+```kotlin
+
+sealed interface JMMeetingJoinError
+
+object InvalidConfigurationError:JMMeetingJoinError
+object InvalidMeetingDetails:JMMeetingJoinError
+object MeetingExpired:JMMeetingJoinError
+object FailedToRegister:JMMeetingJoinError
+data class FailedToJoinCall(val errorMessage: String) : JMMeetingJoinError
+data class OtherError(val errorMessage:String):JMMeetingJoinError
+```
+
+**Values**
+
+
+
+Value Name | Description
+-- | --
+invalidConfiguration | SDK got Error in getting configurations.
+invalidMeetingDetails | Providing Meeting ID or Pin is invalid.
+meetingExpired | Meeting has expired.
+failedToRegisterUser | SDK Fails to register User for meeting due to some issue.
+failedToJoinCall(errorMessage: String) | User fails to join call with some issue. Please check associated value for error message.
+other(errorMessage: String) | Some Unknown issues occurred while joining meeting. Please check associated value for error message.
+
+### JMMeeting
+
+**Description**
+
+Current Meeting Object
+
+**Declaration**
+
+```kotlin
+data class JMMeeting(
+    val meetingId: String,
+    val participants: List<JMMeetingUser>,
+    val localParticipant: List<JMMeetingUser>,
+    val remoteParticipants: List<JMMeetingUser>,
+    val isHardAudioMute: Boolean
+)
+```
+
+**Properties**
+
+Property | Type | Description
+-- | -- | --
+meetingID | String | Meeting ID.
+participants | [JMMeetingUser] | All Users in meeting (Local + Remote).
+localParticipant | JMMeetingUser | Local User Object.
+remoteParticipants | [JMMeetingUser] | Remote Users Objects.
+isHardAudioMute | Bool | Is Current Meeting Hard Audio Muted.
+
+
+### JMMeetingUser
+
+**Description**
+
+Meeting User Object
+
+**Declaration**
+
+data class JMMeetingUser(val id: String, var userId: String, var displayName: String) {
+    var isHost: Boolean = false
+    var isCoHost: Boolean = false
+    var isSpeaker: Boolean = false
+    var isAudioMuted: Boolean = false
+    var isVideoMuted: Boolean = false
+    var isHandRaised: Boolean = false
+    var isLoudest: Boolean = false
+    var isSharingScreen: Boolean = false
+}
 
 
 ### JMNetworkQuality
