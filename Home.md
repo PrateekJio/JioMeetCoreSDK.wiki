@@ -322,7 +322,7 @@ this event triggered when User Successfully change the video status of the meeti
 
 **Declaration**
 ```kotlin
-OnUserVideoStatusChanged(meeting: JMMeeting, user: JMMeetingUser, val isMuted:Boolean)
+OnUserVideoStatusChanged(val meeting: JMMeeting, val user: JMMeetingUser, val isMuted:Boolean)
 
 ```
 
@@ -332,7 +332,7 @@ this event triggered when User Successfully change the audio status of the meeti
 
 **Declaration**
 ```kotlin 
-OnUserAudioStateChanged(val meetingId: Int,val user:String,val isMuted:Boolean) 
+OnUserAudioStateChanged(val meeting: JMMeeting,val user: JMMeetingUser) isMuted:Boolean) 
 
 ```
 
