@@ -332,7 +332,7 @@ this event triggered when User Successfully change the audio status of the meeti
 
 **Declaration**
 ```kotlin 
-OnUserAudioStateChanged(val meeting: JMMeeting,val user: JMMeetingUser) isMuted:Boolean) 
+OnUserAudioStateChanged(val meeting: JMMeeting,val user: JMMeetingUser, val isMuted:Boolean) 
 
 ```
 
