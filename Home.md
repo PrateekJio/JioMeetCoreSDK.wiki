@@ -528,12 +528,12 @@ Network quality in meeting
 
 **Declaration**
 ```kotlin
-data class JMNetworkQuality : Int {
-    var goodExperience : Int = 0,
-    var lowQuality :Int = 0,
-    var audioOnly :Int = 0,
-    var detecting :Int = 0
-}
+data class JMNetworkQuality( 
+    var goodExperience : String,
+    var lowQuality :String,
+    var audioOnly :String,
+    var detecting :String
+)
 ```
 
 |Value Name | Description|
