@@ -517,10 +517,24 @@ data class JMMeetingUser(val id: String, var userId: String, var displayName: St
     var isVideoMuted: Boolean = false
     var isHandRaised: Boolean = false
     var isLoudest: Boolean = false
+    var isHardAudioMuted: Boolean = false
     var isSharingScreen: Boolean = false
-    var videoStreamView: UIView?
 }
 ```
+**Properties**
+
+Property | Type | Description
+-- | -- | --
+id | String | User id.
+displayName | String | Display Name of the User.
+userRole | JMMeetingUserRole | User's role in meeting. Possible values are .host, .speaker, .audience
+isAudioMuted | Boolean | Is User's Audio Muted or Not.
+isVideoMuted | Boolean | Is User's Video Muted or Not.
+isHandRaised | Boolean | Is User's Hand Raised or Not..
+isLoudest | Boolean | Is User's Volume is highest in meeting.
+isHardAudioMuted | Boolean | Is User's Audio is Hard Muted.
+isSharingScreen | Boolean | Is User is Sharing Screen.
+
 
 ### JMNetworkQuality
 
@@ -530,12 +544,12 @@ Network quality in meeting
 
 **Declaration**
 ```kotlin
-data class JMNetworkQuality( 
-    var good : String,
-    var bad :String,
-    var poor :String,
-    var detecting :String
-)
+enum class JMNetworkQuality {
+    GOOD,
+    BAD,
+    POOR,
+    DETECTING,
+}
 ```
 
 |Value Name | Description|
