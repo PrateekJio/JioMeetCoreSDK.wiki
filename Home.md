@@ -509,14 +509,16 @@ Meeting User Object
 **Declaration**
 ```kotlin
 data class JMMeetingUser(val id: String, var userId: String, var displayName: String) {
-    var isHost: Boolean = false
-    var isCoHost: Boolean = false
+    var id:String
+    var displayName: String
+    var userRole: JMMeetingUserRole
     var isSpeaker: Boolean = false
     var isAudioMuted: Boolean = false
     var isVideoMuted: Boolean = false
     var isHandRaised: Boolean = false
     var isLoudest: Boolean = false
     var isSharingScreen: Boolean = false
+    var videoStreamView: UIView?
 }
 ```
 
@@ -529,18 +531,18 @@ Network quality in meeting
 **Declaration**
 ```kotlin
 data class JMNetworkQuality( 
-    var goodExperience : String,
-    var lowQuality :String,
-    var audioOnly :String,
+    var good : String,
+    var bad :String,
+    var poor :String,
     var detecting :String
 )
 ```
 
 |Value Name | Description|
 |-- | --|
-|goodExperience | Network quality is good and stable.|
-|lowQuality | Network quality is not good. User will get low resolution video streams of remote users.|
-|audioOnly | Network quality is very bad. User can unsubscribe all remote video streams and only subscibe remote audio streams until network got restored to good.|
+|good | Network quality is good and stable.|
+| bad | Network quality is not good. User will get low resolution video streams of remote users.|
+| poor | Network quality is very bad. User can unsubscribe all remote video streams and only subscibe remote audio streams until network got restored to good.|
 |detecting | Network quality in reading state|
 
 
