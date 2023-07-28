@@ -2,7 +2,7 @@
 ## SDK Implementation 
 
 ### Adding aar file 
-Please use https://github.com/JioMeet/JioMeet-SDK-AndroidNativeSDK.git to add aar file of jioMeet SDK on libs folder of your project.
+Please use shared aar file 
 
 ### Permissions
 Adding Permissions - Since a video calling app needs camera/record-audio permissions you'll need this for the apps to work.
@@ -46,11 +46,21 @@ First create JMJoinMeetingData type object. Following are the properties of this
     displayName: "John wick")
 
 ```
+create  JMJoinMeetingConfig type object. Following are the properties of this object.
+```kotlin
+ jmJoinMeetingConfig = JMJoinMeetingConfig(
+                userRole = userRole,
+                isInitialAudioOn = true,
+                isInitialVideoOn = true
+            )
+
+```
+
 
 **Decalaration**
 ```kotlin
 viewModelScope.launch(){
-jmClient.joinMeeting(joinMeetingData)
+jmClient.joinMeeting(joinMeetingData,jmJoinMeetingConfig)
 }
 ```
 
@@ -62,6 +72,7 @@ can only consume remote users streams.**
 
 **NOTE: Speaker role are in which user can send his audio and video stream and also
 consume remote users streams.**
+
 **NOTE: Host role is same as of speaker with extra capabilities of controlling meeting as
 a host.**
 
