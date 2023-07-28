@@ -54,6 +54,21 @@ jmClient.joinMeeting(joinMeetingData)
 }
 ```
 
+**Possible values for userRole are .speaker , .audience and .host(hostToken:
+"Token") .**
+
+**NOTE: Audience role are in which user can not send his audio and video stream, but he
+can only consume remote users streams.**
+
+**NOTE: Speaker role are in which user can send his audio and video stream and also
+consume remote users streams.**
+**NOTE: Host role is same as of speaker with extra capabilities of controlling meeting as
+a host.**
+
+
+
+
+
 ### Meeting controls methods
 
 Below All Methods will be called via SDK ```JMClient``` instance.
